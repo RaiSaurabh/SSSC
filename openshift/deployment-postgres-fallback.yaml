@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pet-admit-card
+  labels:
+    app: pet-admit-card
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pet-admit-card
+  template:
+    metadata:
+      labels:
+        app: pet-admit-card
+    spec:
+      containers:
+        - name: pet-admit-card
+          image: image-registry.openshift-image-registry.svc:5000/sssc/pet-admit-card:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: pet-admit-card-config
+            - secretRef:
+                name: pet-admit-card-secrets
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          volumeMounts:
+            - name: admit-card-files
+              mountPath: /app/pre_generated_admit_cards
+        - name: pet-admit-card-worker
+          image: image-registry.openshift-image-registry.svc:5000/sssc/pet-admit-card:latest
+          imagePullPolicy: Always
+          command: ["python", "scripts/generation_worker.py"]
+          envFrom:
+            - configMapRef:
+                name: pet-admit-card-config
+            - secretRef:
+                name: pet-admit-card-secrets
+          resources:
+            requests:
+              cpu: "125m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: admit-card-files
+              mountPath: /app/pre_generated_admit_cards
+      volumes:
+        - name: admit-card-files
+          emptyDir: {}

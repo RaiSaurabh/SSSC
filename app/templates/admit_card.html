@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ admit_card.print_filename.replace('.pdf', '') }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                50: "#f3f7fc",
+                100: "#d8e6f6",
+                300: "#87a9d4",
+                500: "#31588b",
+                700: "#16345f",
+                900: "#0b1d35",
+              },
+            },
+            fontFamily: {
+              display: ["Cormorant Garamond", "Georgia", "serif"],
+              sans: ["Manrope", "Segoe UI", "sans-serif"],
+            },
+            boxShadow: {
+              glow: "0 28px 70px rgba(11, 29, 53, 0.12)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(49, 88, 139, 0.12), transparent 34%),
+          linear-gradient(135deg, #f8fbff 0%, #eef4fb 42%, #f6f8fc 100%);
+      }
+
+      .admit-card-sheet {
+        user-select: none;
+      }
+
+      .first-page-sheet {
+        page-break-after: always;
+      }
+
+      .first-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 152px;
+        gap: 14px;
+      }
+
+      .section-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .section-heading {
+        margin-bottom: 10px;
+      }
+
+      .field-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field-card {
+        min-height: 74px;
+      }
+
+      .field-card-wide {
+        grid-column: 1 / -1;
+      }
+
+      .side-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .photo-frame {
+        aspect-ratio: 3 / 4;
+      }
+
+      .instructions-panel {
+        margin-top: 12px;
+      }
+
+      .appendix-sheet img {
+        display: block;
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 8mm;
+        }
+
+        body {
+          background: white !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .print-actions {
+          display: none !important;
+        }
+
+        .page-break {
+          page-break-after: always;
+        }
+
+        .page-break:last-of-type {
+          page-break-after: auto;
+        }
+
+        .print-sheet {
+          box-shadow: none !important;
+          border-color: #c8d6eb !important;
+          margin: 0 !important;
+        }
+
+        main {
+          max-width: 194mm !important;
+          padding: 0 !important;
+        }
+
+        .first-page-sheet {
+          padding: 16px !important;
+          border-radius: 16px !important;
+        }
+
+        .first-page-layout {
+          grid-template-columns: minmax(0, 1fr) 145px;
+          gap: 12px;
+        }
+
+        .section-stack {
+          gap: 12px;
+        }
+
+        .section-heading {
+          margin-bottom: 8px;
+        }
+
+        .field-grid {
+          gap: 8px;
+        }
+
+        .field-card {
+          min-height: 68px;
+        }
+
+        .side-stack {
+          gap: 10px;
+        }
+
+        .appendix-sheet {
+          padding: 8px !important;
+        }
+      }
+    </style>
+    <script>
+      document.addEventListener("contextmenu", function (event) {
+        event.preventDefault();
+      });
+    </script>
+  </head>
+  <body class="min-h-screen font-sans text-slate-900">
+    <main class="mx-auto max-w-[860px] px-4 py-6 sm:px-6">
+      <div class="print-actions mb-6 flex items-center justify-between gap-4">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
+        >
+          Back
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center justify-center rounded-2xl bg-navy-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-navy-700"
+        >
+          Print / Save as PDF
+        </button>
+      </div>
+
+      <article class="print-sheet first-page-sheet admit-card-sheet rounded-[2rem] border border-slate-300 bg-white p-5 shadow-glow sm:p-6">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-[68px] w-[68px] items-center justify-center overflow-hidden rounded-full border border-slate-300 bg-white">
+              <img src="{{ admit_card.logo_url }}" alt="UPSSSC logo" class="h-full w-full object-cover" />
+            </div>
+            <div>
+              <p class="text-[14px] font-extrabold leading-tight text-red-700 sm:text-[15px]">Uttar Pradesh Subordinate Services Selection Commission, Lucknow</p>
+              <p class="text-[11px] font-semibold leading-tight text-slate-700">उत्तर प्रदेश अधीनस्थ सेवा चयन आयोग, लखनऊ</p>
+              <p class="mt-1 text-[14px] font-extrabold leading-tight text-navy-900 sm:text-[15px]">{{ admit_card.exam_name }}</p>
+              <p class="mt-1 text-[11px] font-semibold text-slate-500">
+                Advertisement No. {{ admit_card.advertisement_number }}
+              </p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-navy-900 px-4 py-3 text-white">
+            <p class="text-[10px] uppercase tracking-[0.28em] text-white/70">Roll Number</p>
+            <p class="mt-2 text-[18px] font-extrabold tracking-[0.14em]">{{ admit_card.roll_number }}</p>
+          </div>
+        </div>
+
+        <div class="first-page-layout mt-4">
+          <div class="section-stack">
+            <section>
+              <div class="section-heading flex items-center gap-3">
+                <h3 class="text-sm font-extrabold uppercase tracking-[0.28em] text-navy-700">Candidate Details</h3>
+                <div class="h-px flex-1 bg-navy-200"></div>
+              </div>
+              <div class="field-grid">
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Registration Number</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.registration_number }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Candidate Name</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.name }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Date of Birth / Gender</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.date_of_birth }} / {{ admit_card.gender }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Father's Name</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.father_name }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Category</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.category }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Native of U.P.</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.native_of_up }}</p>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-heading flex items-center gap-3">
+                <h3 class="text-sm font-extrabold uppercase tracking-[0.28em] text-navy-700">Examination Centre Details</h3>
+                <div class="h-px flex-1 bg-navy-200"></div>
+              </div>
+              <div class="field-grid">
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Center Code</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.center_code }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">District Name</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.district_name }}</p>
+                </div>
+                <div class="field-card field-card-wide rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Centre Name</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.centre_name }}</p>
+                </div>
+                <div class="field-card field-card-wide rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Centre Address</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.centre_address }}</p>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-heading flex items-center gap-3">
+                <h3 class="text-sm font-extrabold uppercase tracking-[0.28em] text-navy-700">Examination Schedule</h3>
+                <div class="h-px flex-1 bg-navy-200"></div>
+              </div>
+              <div class="field-grid">
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Exam Date</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.exam_date }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Exam Timing</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.exam_time }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Reporting Time</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.reporting_time }}</p>
+                </div>
+                <div class="field-card rounded-2xl border border-slate-200 bg-slate-50 px-3 py-3">
+                  <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Entry Closing Time</p>
+                  <p class="mt-2 text-[15px] font-extrabold text-navy-900">{{ admit_card.entry_closing_time }}</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="side-stack">
+            <div class="rounded-3xl border border-slate-200 bg-slate-50 p-3">
+              <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Candidate Photo</p>
+              <div class="mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2">
+                <img src="{{ admit_card.photo_data_url }}" alt="Candidate photo" class="photo-frame w-full rounded-xl border border-slate-100 bg-white object-contain" />
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-slate-200 bg-slate-50 p-3">
+              <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Verification QR</p>
+              <div class="mt-2 flex items-center justify-center rounded-2xl border border-slate-200 bg-white p-2">
+                <img src="{{ admit_card.qr_url }}" alt="Verification QR for roll number {{ admit_card.roll_number }}" class="h-[96px] w-[96px]" />
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="instructions-panel rounded-3xl border border-slate-200 bg-slate-50 p-3">
+          <p class="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Candidate Instructions</p>
+          <p class="mt-2 text-[13px] leading-7 text-slate-600">
+            <span class="font-bold text-red-700">Note:</span>
+            Candidate must carefully read the Admit Card instructions provided below.
+          </p>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between border-t border-slate-200 pt-3 text-[12px] text-slate-500">
+          <p>
+            Prepared on:
+            <span class="font-semibold text-slate-700">{{ admit_card.prepared_at }}</span>
+          </p>
+          <a href="{{ admit_card.website_url }}" target="_blank" rel="noreferrer" class="font-semibold text-navy-700">
+            {{ admit_card.website_url }}
+          </a>
+        </div>
+      </article>
+
+      {% for page_url in admit_card.static_appendix_page_urls %}
+      <section class="print-sheet appendix-sheet {% if not loop.last %}page-break{% endif %} mt-8 rounded-[2rem] border border-slate-300 bg-white p-4 shadow-glow">
+        <img src="{{ page_url }}" alt="Admit card appendix page {{ loop.index }}" class="w-full rounded-[1.2rem]" />
+      </section>
+      {% endfor %}
+
+      <div class="print-actions mt-6 flex items-center justify-end">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center justify-center rounded-2xl bg-navy-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-navy-700"
+        >
+          Print / Save as PDF
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

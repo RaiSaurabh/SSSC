@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pet-admit-card-worker
+  labels:
+    app: pet-admit-card-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pet-admit-card-worker
+  template:
+    metadata:
+      labels:
+        app: pet-admit-card-worker
+    spec:
+      containers:
+        - name: pet-admit-card-worker
+          image: image-registry.openshift-image-registry.svc:5000/sssc/pet-admit-card:latest
+          imagePullPolicy: Always
+          command: ["python", "scripts/generation_worker.py"]
+          envFrom:
+            - configMapRef:
+                name: pet-admit-card-config
+            - secretRef:
+                name: pet-admit-card-secrets
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          volumeMounts:
+            - name: admit-card-files
+              mountPath: /app/pre_generated_admit_cards
+      volumes:
+        - name: admit-card-files
+          persistentVolumeClaim:
+            claimName: pet-admit-card-files

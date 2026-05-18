@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pet-admit-card-load-test
+  labels:
+    app: pet-admit-card-load-test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: load-test
+      image: image-registry.openshift-image-registry.svc:5000/YOUR_NAMESPACE/pet-admit-card:latest
+      imagePullPolicy: Always
+      command:
+        - /bin/sh
+        - -c
+        - |
+          python scripts/peak_tps_benchmark.py \
+            --base-url http://pet-admit-card:8000 \
+            --stages 500x25,1000x50,1500x100,2000x150,3000x200
+          status=$?
+          echo
+          echo "Peak TPS benchmark finished with exit code: ${status}"
+          echo "Keeping pod alive for inspection for 1 hour."
+          sleep 3600
